@@ -1,0 +1,130 @@
+﻿<UserControl x:Class="HiveDI_WPF.CWindowMain"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="900" d:DesignWidth="1600"
+             Loaded="CWindowMain_Loaded">
+    <Grid Background="#1e1e1e">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 상단 컨트롤 바 -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="8">
+            <Button x:Name="BtnTrigger" Content="Trigger" Width="90" Click="BtnMode_Click"/>
+            <Button x:Name="BtnLive"    Content="Live"    Width="90" Click="BtnMode_Click"/>
+
+            <Separator Margin="12,0"/>
+
+            <Button x:Name="BtnStart" Content="Start" Width="80" Click="BtnStartStop_Click"/>
+            <Button x:Name="BtnStop"  Content="Stop"  Width="80" Click="BtnStartStop_Click"/>
+            <Button x:Name="BtnShot"  Content="Shot"  Width="80" Click="BtnShot_Click"/>
+
+            <Separator Margin="12,0"/>
+
+            <Button x:Name="BtnFocusA" Content="Focus A" Width="90" Click="BtnFocusA_Click"/>
+            <Button x:Name="BtnFocusB" Content="Focus B" Width="90" Click="BtnFocusB_Click"/>
+            <Button x:Name="BtnFocusC" Content="Focus C" Width="90" Click="BtnFocusC_Click"/>
+
+            <Separator Margin="12,0"/>
+
+            <TextBox x:Name="tbBarcode" Width="220" Height="28" VerticalContentAlignment="Center"
+                     TextChanged="tbBarcode_TextChanged" PreviewMouseLeftButtonDown="tbBarcode_Click"/>
+            <Button x:Name="btnPath" Content="이미지 폴더 열기" Width="140" Click="btnPath_Click"/>
+
+            <Separator Margin="12,0"/>
+
+            <!-- 장치 상태 인디케이터(색상으로 표시) -->
+            <Button x:Name="BtnCam1" Content="CAM1" Width="70" IsHitTestVisible="False"/>
+            <Button x:Name="BtnCam2" Content="CAM2" Width="70" IsHitTestVisible="False"/>
+            <Button x:Name="BtnCam3" Content="CAM3" Width="70" IsHitTestVisible="False"/>
+            <Button x:Name="BtnSerialPort" Content="Serial" Width="80" IsHitTestVisible="False"/>
+            <Button x:Name="BtnLensA" Content="Lens A" Width="80" IsHitTestVisible="False"/>
+            <Button x:Name="BtnLensB" Content="Lens B" Width="80" IsHitTestVisible="False"/>
+            <Button x:Name="BtnLensC" Content="Lens C" Width="80" IsHitTestVisible="False"/>
+        </StackPanel>
+
+        <!-- 영상 영역 -->
+        <Grid Grid.Row="1" Margin="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left -->
+            <Grid Grid.Column="0" Margin="4" Background="#111">
+                <Border BorderBrush="#333" BorderThickness="1">
+                    <Grid>
+                        <Image x:Name="imageBox1" Stretch="Uniform" RenderTransformOrigin="0.5,0.5"
+                               MouseLeftButtonDown="imageBox_MouseLeftButtonDown">
+                            <Image.RenderTransform>
+                                <ScaleTransform x:Name="scaleImg1" ScaleX="1" ScaleY="1"/>
+                            </Image.RenderTransform>
+                        </Image>
+                        <Label x:Name="labelDataL" HorizontalAlignment="Right" VerticalAlignment="Top"
+                               Margin="8" Padding="8,4" Foreground="Yellow" Background="#66000000"
+                               FontSize="20" FontWeight="Bold"/>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Top/Middle -->
+            <Grid Grid.Column="1" Margin="4" Background="#111">
+                <Border BorderBrush="#333" BorderThickness="1">
+                    <Grid>
+                        <Image x:Name="imageBox2" Stretch="Uniform" RenderTransformOrigin="0.5,0.5"
+                               MouseLeftButtonDown="imageBox_MouseLeftButtonDown">
+                            <Image.RenderTransform>
+                                <ScaleTransform x:Name="scaleImg2" ScaleX="1" ScaleY="1"/>
+                            </Image.RenderTransform>
+                        </Image>
+                        <Label x:Name="labelDataT" HorizontalAlignment="Right" VerticalAlignment="Top"
+                               Margin="8" Padding="8,4" Foreground="Yellow" Background="#66000000"
+                               FontSize="20" FontWeight="Bold"/>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Right -->
+            <Grid Grid.Column="2" Margin="4" Background="#111">
+                <Border BorderBrush="#333" BorderThickness="1">
+                    <Grid>
+                        <Image x:Name="imageBox3" Stretch="Uniform" RenderTransformOrigin="0.5,0.5"
+                               MouseLeftButtonDown="imageBox_MouseLeftButtonDown">
+                            <Image.RenderTransform>
+                                <ScaleTransform x:Name="scaleImg3" ScaleX="1" ScaleY="1"/>
+                            </Image.RenderTransform>
+                        </Image>
+                        <Label x:Name="labelDataR" HorizontalAlignment="Right" VerticalAlignment="Top"
+                               Margin="8" Padding="8,4" Foreground="Yellow" Background="#66000000"
+                               FontSize="20" FontWeight="Bold"/>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- 하단 줌 컨트롤 -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="8" HorizontalAlignment="Center">
+            <TextBlock Text="A" VerticalAlignment="Center" Foreground="White" Margin="12,0,6,0"/>
+            <Button x:Name="BtnZoomFitPanelA" Content="Fit" Width="70" Click="BtnZoomFit_Click"/>
+            <Button x:Name="BtnZoomInPanelA" Content="+"   Width="50" Click="BtnZoomIn_Click"/>
+            <Button x:Name="BtnZoomOutPanelA" Content="-"  Width="50" Click="BtnZoomOut_Click"/>
+
+            <TextBlock Text="B" VerticalAlignment="Center" Foreground="White" Margin="20,0,6,0"/>
+            <Button x:Name="BtnZoomFitPanelB" Content="Fit" Width="70" Click="BtnZoomFit_Click"/>
+            <Button x:Name="BtnZoomInPanelB" Content="+"   Width="50" Click="BtnZoomIn_Click"/>
+            <Button x:Name="BtnZoomOutPanelB" Content="-"  Width="50" Click="BtnZoomOut_Click"/>
+
+            <TextBlock Text="C" VerticalAlignment="Center" Foreground="White" Margin="20,0,6,0"/>
+            <Button x:Name="BtnZoomFitPanelC" Content="Fit" Width="70" Click="BtnZoomFit_Click"/>
+            <Button x:Name="BtnZoomInPanelC" Content="+"   Width="50" Click="BtnZoomIn_Click"/>
+            <Button x:Name="BtnZoomOutPanelC" Content="-"  Width="50" Click="BtnZoomOut_Click"/>
+        </StackPanel>
+        <Label x:Name="label1" Content="Label" HorizontalAlignment="Left" Margin="1492,0,0,0" Grid.Row="2" VerticalAlignment="Top" Height="36" Width="47"/>
+    </Grid>
+</UserControl>

@@ -1,0 +1,9 @@
+﻿<Application x:Class="HiveDI_WPF.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:HiveDI_WPF"
+             StartupUri="Window\CWindowFrame.xaml">
+    <Application.Resources>
+         
+    </Application.Resources>
+</Application>
